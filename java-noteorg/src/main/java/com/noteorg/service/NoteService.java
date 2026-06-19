@@ -59,4 +59,8 @@ public class NoteService {
                 .filter(note -> note.getUser().getId().equals(user.getId()))
                 .orElse(null);
     }
+    public long countBySubject(User user, com.noteorg.model.Subject subject) {
+        return noteRepository.findByUserOrderByIsPinnedDescUpdatedAtDesc(user)
+                .stream().filter(n -> n.getSubject() != null && n.getSubject().getId().equals(subject.getId())).count();
+    }
 }

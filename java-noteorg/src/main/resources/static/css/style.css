@@ -202,33 +202,53 @@ button, input, textarea, select { font: inherit; }
   gap: 1.5rem;
 }
 
-.note-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+.note-card{
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    border:3px solid #9ca3af;   /* bold gray border */
+    box-shadow:0 3px 8px rgba(0,0,0,0.12);
+    transition:all 0.2s;
+    position:relative;
 }
 
-.note-title { font-size: 1.125rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; }
-.note-excerpt {
-  font-size: 0.875rem;
-  color: var(--text-sub);
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  margin-bottom: 1rem;
+.note-card:hover{
+    box-shadow:0 6px 16px rgba(99,102,241,0.2);
+    border-color:#6366f1;
+    transform:translateY(-2px);
+}
+.note-title{
+    font-size:16px;
+    font-weight:800;
+    color:#111827;
+    flex:1;
+}
+.note-excerpt{
+    font-size:14px;
+    color:#374151;
+    font-weight:600;
+    line-height:1.7;
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    margin-bottom:16px;
+    min-height:60px;
+}
+.subject-tag{
+    font-size:12px;
+    font-weight:800;
+    padding:5px 12px;
+    border-radius:20px;
+    background:#ede9fe;
+    color:#6366f1;
 }
 
-.tag {
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
-  background: var(--p50);
-  color: var(--p600);
-  border-radius: 2rem;
-  font-size: 0.75rem;
-  font-weight: 600;
+.date-text{
+    font-size:12px;
+    color:#64748b;
+    font-weight:700;
 }
-
 /* ── Animations ───────────────────────────────────────────── */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }
