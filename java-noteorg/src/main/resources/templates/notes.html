@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Notes - NoteOrg</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" th:replace="~{dashboard :: aside}"></aside>
+
+        <main class="main">
+            <div class="page-header" style="display:flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem;">
+                <div>
+                    <h1 style="font-size: 1.5rem; font-weight: 700;">My Notes</h1>
+                    <p style="color: var(--text-sub);" th:text="${notes.size() + ' notes found'}">0 notes found</p>
+                </div>
+                <button onclick="toggleNoteForm()" class="btn btn-primary">+ New note</button>
+            </div>
+
+            <!-- New Note Form (Hidden by default) -->
+            <div id="noteForm" class="card" style="display:none; margin-bottom: 2rem; border-color: var(--p400);">
+                <form th:action="@{/notes/save}" th:object="${note}" method="post">
+                    <div style="margin-bottom: 1rem;">
+                        <input type="text" th:field="*{title}" placeholder="Note Title" class="form-control" required style="font-weight: 600; font-size: 1.125rem; border: none; padding-left: 0; padding-right: 0;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <textarea th:field="*{content}" placeholder="Start writing..." class="form-control" rows="5" style="border: none; padding-left: 0; padding-right: 0; resize: none;"></textarea>
+                    </div>
+                    <div style="margin-bottom: 1.5rem; display: flex; gap: 10px; align-items: center;">
+                        <select th:field="*{subject}" class="form-control" style="width: auto; font-size: 0.875rem;">
+                            <option value="">Select Subject</option>
+                            <option th:each="s : ${subjects}" th:value="${s.id}" th:text="${s.name}">Subject</option>
+                        </select>
+                        <label style="display:flex; align-items:center; gap:5px; font-size: 0.875rem; color: var(--text-sub); cursor:pointer">
+                            <input type="checkbox" th:field="*{favorite}"> ⭐ Favorite
+                        </label>
+                    </div>
+                    <div style="display:flex; justify-content: flex-end; gap: 10px;">
+                        <button type="button" onclick="toggleNoteForm()" class="btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Note</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-row" style="margin-bottom: 2rem; display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; align-items: center;">
+                <a th:href="@{/notes}" class="tag" style="background: var(--p600); color: white; padding: 0.5rem 1rem;">All notes</a>
+                <a th:each="s : ${subjects}" th:href="@{/notes(subject=${s.id})}" class="tag" style="background: var(--bg); border: 1px solid var(--border); color: var(--text-sub); padding: 0.5rem 1rem;" th:text="${s.name}">Subject</a>
+                <button onclick="toggleSubjectForm()" class="btn btn-sm" style="border-radius: 2rem; padding: 0.4rem 0.8rem;">+ Add Subject</button>
+            </div>
+
+            <!-- New Subject Form (Hidden) -->
+            <div id="subjectForm" class="card" style="display:none; margin-bottom: 2rem; padding: 1rem;">
+                <form th:action="@{/subjects/save}" method="post" style="display:flex; gap:10px;">
+                    <input type="text" name="name" placeholder="Subject Name (e.g. Physics)" class="form-control" required style="flex:1">
+                    <button type="submit" class="btn btn-primary btn-sm">Add</button>
+                    <button type="button" onclick="toggleSubjectForm()" class="btn btn-sm">Cancel</button>
+                </form>
+            </div>
+
+            <div class="notes-grid">
+                <div th:each="note : ${notes}" class="card note-card">
+                    <div style="display:flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+                        <h3 class="note-title" th:text="${note.title}">Title</h3>
+                        <div style="display:flex; gap: 5px;">
+                            <span th:if="${note.favorite}">⭐</span>
+                            <a th:href="@{/notes/delete/{id}(id=${note.id})}" style="color: var(--c400); font-size: 1.25rem;" onclick="return confirm('Delete this note?')">🗑️</a>
+                        </div>
+                    </div>
+                    <p class="note-excerpt" th:text="${note.content}">Content</p>
+                    <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between;">
+                        <span class="tag" th:text="${note.subject != null ? note.subject.name : 'Uncategorized'}">Subject</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted);" th:text="${#temporals.format(note.updatedAt, 'MMM d, yyyy')}">Date</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function toggleNoteForm() {
+            const form = document.getElementById('noteForm');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+        function toggleSubjectForm() {
+            const form = document.getElementById('subjectForm');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>
